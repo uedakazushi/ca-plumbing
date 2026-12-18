@@ -19,7 +19,7 @@
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Ainf}{A_\infty}
-\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\caplumcal}[1]{\mathcal{#1}}
 \newcommand{\OO}{\mathcal O}
 \newcommand{\cc}{C^*}
 \newcommand{\wt}{\mathrm{wt}}
@@ -91,7 +91,7 @@ $C_1,\ldots,C_n$ とし、順序付き対象
 \[
  S_i=\OO_{C_i}(-1)[1]\quad(1\le i\le n)
 \]
-の張る充満 dg 部分圏を $\mc B_f$ とする。ここでいう充満部分圏の対象はこの
+の張る充満 dg 部分圏を $\caplumcal B_f$ とする。ここでいう充満部分圏の対象はこの
 $n$ 個である。これらは $R\pi_*$ で消える。例えば点層は消えないので、
 この条件と例外集合に台を持つ条件とは区別する。
 
@@ -101,13 +101,13 @@ $e_i=(i,i+1)$ ごとに両側の円周の法束を同一視して余接束を pl
 clean 交叉の向きの局所系も自明な brane を用いる。
 次数は隣接する両方向の Floer 群が次数 $1,2$ にあるように選ぶ。
 第\ref{sec:top}節の規約で貼合せ係数が偶数なら、この条件は背景類零で実現できる。
-核球面の順序付き充満部分圏を $\mc A_Q$ と書く。
+核球面の順序付き充満部分圏を $\caplumcal A_Q$ と書く。
 
 \begin{theorem}[実現判定]\label{thm:main}
 次の二条件は同値である。
 \begin{enumerate}
 \item 上記の plumbing と、$Q_i$ を $S_i$ に送る $\C$ 線型 $\Ainf$ 準同値
-$\mc A_Q\simeq\mc B_f$ が存在する。
+$\caplumcal A_Q\simeq\caplumcal B_f$ が存在する。
 \item 一つの形式座標変換で全枝を同時に直線にでき、その接線配置は
 $\mathrm{PGL}_2(\C)$ によって $\mathbb P^1(\Q)$ 内に移せる。
 \end{enumerate}
@@ -297,7 +297,7 @@ $d h_{be}$ を評価すれば絡み数である。$e=f$ では差が閉じてい
 
 \section{リンク外部から得られる重み}\label{sec:weight}
 \begin{theorem}\label{thm:pure}
-各内点で二つの交円の絡み数が非零ならば、$\mc A_Q$ は
+各内点で二つの交円の絡み数が非零ならば、$\caplumcal A_Q$ は
 $\mu^r=0$ $(r\ge4)$ を満たす狭義単位的な最小模型を持つ。
 その非単位入力に対する積は、次数一と二のペアリングおよび
 \eqref{eq:potential} の三項積だけである。コチェイン模型に関するこの主張は
@@ -389,7 +389,7 @@ $\ell_i$ とは別の記号で、直線の方程式を $F_j=s+t_j z$ $(0\le j\le
 有限個の相異なる $t_j$ をとれるように座標を選んだ。
 $\Delta_i=t_i-t_{i-1}$ とする。添字を巡回させる箇所では $\Delta_0=t_0-t_n$ とする。
 \begin{theorem}\label{thm:B}
-$f=\prod F_j$ に対する $\mc B_f$ は定理\ref{thm:pure}と同じ形の最小模型を持つ。
+$f=\prod F_j$ に対する $\caplumcal B_f$ は定理\ref{thm:pure}と同じ形の最小模型を持つ。
 四次式の行列 $D(t)$ は辺 $1,\ldots,n-1$ を添字として
 \begin{equation}\label{eq:Dt}
    D_{ii}=\frac1{\Delta_i}+\frac1{\Delta_{i+1}},\qquad
@@ -609,11 +609,11 @@ $\Lambda_f$ を \eqref{eq:Lambda} に $F_j=s+h_j(z)$ を入れた完備代数と
 局所的に構造層の和になり、中心上有限な商の台が原点に限られるためである。
 
 \begin{lemma}\label{lem:ordinary}
-$\mc B_f$ の標識付き準同値類は、$A_f$ の標識付き同型類を決定する。
+$\caplumcal B_f$ の標識付き準同値類は、$A_f$ の標識付き同型類を決定する。
 その根基フィルトレーションの三次までの関係は \eqref{eq:Dt} の巡回微分である。
 \end{lemma}
 \begin{proof}
-$\mc B_f$ の対象の有限回の拡大閉包をとる。タイリング同値により、これは
+$\caplumcal B_f$ の対象の有限回の拡大閉包をとる。タイリング同値により、これは
 $\Lambda_f$ の有限長加群で組成因子が頂点 $1,\ldots,n$ に限られるものの圏である。
 実際、心の中の拡大は三角形で実現され、逆にそのような三角形の中項は心に属する。
 頂点零成分を取る操作は完全なので、これは有限次元 $A_f$ 加群の圏である。
@@ -636,7 +636,7 @@ $S=\sum_i(x_i-h_i(Z)e_i)$ が \eqref{eq:aff} と同じ計算で中心となる�
 \end{proof}
 
 \begin{lemma}\label{lem:core-relation}
-標識付き準同値 $\mc A_Q\simeq\mc B_f$ があれば、すべての $k_i$ と
+標識付き準同値 $\caplumcal A_Q\simeq\caplumcal B_f$ があれば、すべての $k_i$ と
 内点の絡み数は非零で、$r_i(M)=r_i(D(t))$ である。
 \end{lemma}
 \begin{proof}
@@ -671,7 +671,7 @@ B側では各係数が非零なので、A側でも同じである。
 逆に実現があれば補題\ref{lem:core-relation}と式 \eqref{eq:ratio} によって
 接線は有理化できる。$f^{\rm lin}=\prod_i(s+t_i z)$ とおく。
 非零絡み数により定理\ref{thm:pure}が使え、定理\ref{thm:B}と
-補題\ref{lem:ratio}から同じ核の圏は $\mc B_{f^{\rm lin}}$ にも準同値である。
+補題\ref{lem:ratio}から同じ核の圏は $\caplumcal B_{f^{\rm lin}}$ にも準同値である。
 従って補題\ref{lem:ordinary}から $A_f\simeq A_{f^{\rm lin}}$。
 両方とも完備局所孤立 cDV 特異点の滑らかなクレパント解消から来るので、
 Jasso--Keller--Muro \cite[定理3.1.1直後の Conjecture A の証明]{JKM} により
