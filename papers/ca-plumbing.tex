@@ -1,0 +1,751 @@
+% 2026-12-18 / v0.1
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ainf}{A_\infty}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cc}{C^*}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\pd}{\partial}
+\newcommand{\la}{\lambda}
+\newcommand{\kk}{\Bbbk}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\lk}{lk}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tor}{Tor}
+\title{交円の絡み数と三次元フロップの複比\\
+\large 通常多重点の実現と Milnor 不変量による形式性判定}
+\author{}
+\date{2026年12月18日\quad v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+円周に沿って鎖状に貼った $n$ 個の $T^*S^3$ を考える。
+核球面の三項積を、法束の貼合せの整数と、各内点の二つの交円の絡み数から求める。
+すべての絡み数が非零なら、リンク外部の有理コチェインをトーラスのコチェインで
+置き換えることにより、四項以上の積を同時に消せる。
+他方、互いに異なる接線を持つ $n+1$ 本の滑らかな枝の積を $f$ とし、
+$uv=f$ の順序付き小解消の例外曲線上の標準対象をとる。
+この対象列が上の核球面の列で実現されるための必要十分条件は、
+枝を一つの形式座標変換で直線にでき、接線配置が射影変換で有理化できることである。
+実現の同値は指定された対象を保つ $\Ainf$ 準同値である。
+さらに三つの球面の鎖で貼合せ係数と絡み数がすべて零のとき、七項積から
+交円の Sato--Levine 不変量を計算する。星型の場合にはより一般に、
+長さ $r+1$ の最初の非零 Milnor 不変量を $2r+1$ 項積から復元する。
+星型の核の圏は、貼合せ係数と全 Milnor 不変量が消えるとき、かつそのときに限り形式的である。
+\end{abstract}
+
+\section{問題と結論}\label{sec:intro}
+滑らかな平面曲線の芽を四本とる。接線がすべて異なる場合にも、順序を固定すると
+接線の複比が残る。この複素数は、完全ラグランジアン球面の配置のどこに現れるだろうか。
+最も小さい例で本稿の答えを先に述べる。
+三つの球面を鎖状に貼り、中央の球面の二つの交円の絡み数を $\ell$、
+二辺の貼合せ係数を $k_1,k_2$ とする。四直線を順に
+\[
+ (x-y,\ x,\ y,\ x-\la y)
+\]
+と書く規約で、$k_1k_2\ell\ne0$ かつ $k_1k_2\ne\ell^2$ なら
+\begin{equation}\label{eq:lambda}
+             \la=\frac{k_1k_2}{\ell^2}.
+\end{equation}
+例えば $(k_1,k_2,\ell)=(4,10,10)$ は $\la=2/5$ を与える。
+この式を任意の長さに拡張し、接線の先の項が生む障害も調べる。
+
+\subsection{何を実現するか}
+基礎体は特に断らない限り $\C$ とする。$n\ge2$ とし、$d=n+1$ 本の順序付きの
+滑らかな枝 $f_0,\ldots,f_n\in\C[[s,z]]$ が原点を通り、接線は相異なるとする。
+これを通常 $d$ 重点と呼ぶ。$f=\prod_{j=0}^n f_j$ とおく。
+\[
+ R_f=\C[[u,v,s,z]]/(uv-f),\qquad
+ \pi:Y_f\longrightarrow\Spec R_f
+\]
+をこの順序による小解消とする。すなわち $(u,f_0\cdots f_{i-1})$,
+$1\le i\le n$ に対応する標準的な解消をとる。例外曲線の鎖を
+$C_1,\ldots,C_n$ とし、順序付き対象
+\[
+ S_i=\OO_{C_i}(-1)[1]\quad(1\le i\le n)
+\]
+の張る充満 dg 部分圏を $\mc B_f$ とする。ここでいう充満部分圏の対象はこの
+$n$ 個である。これらは $R\pi_*$ で消える。例えば点層は消えないので、
+この条件と例外集合に台を持つ条件とは区別する。
+
+A側では、各頂点 $v$ に向き付けられた $Q_v=S^3$ を置き、辺
+$e_i=(i,i+1)$ ごとに両側の円周の法束を同一視して余接束を plumbing する。
+同一頂点の交円は互いに交わらない。局所系は自明な階数一とし、
+clean 交叉の向きの局所系も自明な brane を用いる。
+次数は隣接する両方向の Floer 群が次数 $1,2$ にあるように選ぶ。
+第\ref{sec:top}節の規約で貼合せ係数が偶数なら、この条件は背景類零で実現できる。
+核球面の順序付き充満部分圏を $\mc A_Q$ と書く。
+
+\begin{theorem}[実現判定]\label{thm:main}
+次の二条件は同値である。
+\begin{enumerate}
+\item 上記の plumbing と、$Q_i$ を $S_i$ に送る $\C$ 線型 $\Ainf$ 準同値
+$\mc A_Q\simeq\mc B_f$ が存在する。
+\item 一つの形式座標変換で全枝を同時に直線にでき、その接線配置は
+$\mathrm{PGL}_2(\C)$ によって $\mathbb P^1(\Q)$ 内に移せる。
+\end{enumerate}
+十分性の構成ではすべての貼合せ係数を偶数とし、すべての交円を各球面内で
+自明な結び目にできる。必要性は向きの局所系が自明な上記の配置全体で成り立つ。
+\end{theorem}
+
+準同値は両側でシフト、錐、直和因子に閉じた部分圏の同値を誘導する。
+plumbing 全体の wrapped 深谷圏の同定や、核球面がすべてのコンパクト対象を
+生成することは結論に含めない。個々の球面の標識を忘れた同値にも注意を要する。
+
+\subsection{先行研究と証明の仕組み}
+Smith--Wemyss \cite[補題2.4、問7.1]{SW} は二球面の三項積を手術で調べ、
+有限次元 Jacobi 代数を持つ整係数ポテンシャルの幾何的実現を問うた。
+Asplund--Li \cite[定理1.5]{AL} は二球面の wrapped 圏を任意標数で扱った。
+Evans--Lekili \cite[\S\S 2,4,6]{EL} は相対深谷圏から係数変換によって
+非可換クレパント解消と導来縮約代数を構成した。
+Xie--Li \cite[定理3,7,10、補題23]{XL} はトーラスの消滅サイクルに由来する
+レンズ空間の plumbing を用い、巡回型と鎖型でミラー同値を与えた。
+本稿では交円のリンクを自由に選ぶ。特に中央の二成分が Hopf リンクであるという制約を外す。
+A側のコチェイン比較には Abouzaid \cite[定理1.3、付録A]{Ab} を使い、
+\cite{XL} の完備化や局所化の比較を用いない。
+
+B側の四次式はゲージ理論の超ポテンシャルにも現れる。随伴場を消去する
+Gubser--Nekrasov--Shatashvili の計算 \cite[(2.3),(2.4),(2.14)]{GNS} および
+Cachazo--Katz--Vafa の式 \cite[(3.3)]{CKV} を参照されたい。
+Zhang \cite[\S\S 5,6、特に pp.~50--52]{Zh} は double $A_n$ 箙の
+ポテンシャルと縮約代数を研究し、四直線の場合のパラメータと楕円曲線の
+$j$ 不変量を記述した。本稿では単純対象間の積を次数付き射影分解から求める。
+幾何的な新しい点は、これと比較できる三重対角行列をリンクから直接計算し、
+リンク外部の写像で高次積を制御することにある。最後に
+Donovan--Wemyss 予想の解決 \cite[Conjecture A の証明]{JKM} を用いて
+形式的に直線化できない配置を排除する。
+
+Milnor 不変量とリンク補空間の Massey 積の関係には
+Turaev \cite{Tu} と Porter \cite{Po} の古典的な結果がある。
+本稿で問題となるのは、球面と管の相対複体を含む dg 圏の積である。
+各メリディアンに対応する変数が二本の Floer の矢の積になり、
+優先経線の次数 $r$ の項に対応する演算は $2r+1$ 項積となる。
+第\ref{sec:sato}節では二成分リンクの交線から七項積を計算する。
+第\ref{sec:milnor}節では星型の中心のリンク外部に冪零係数の平坦接続を作り、
+積の移送で生じる障害を優先経線のホロノミーと同定する。
+既知のリンクの存在結果 \cite{CM} を合わせると、同じ次数付き代数を持つ
+三つの球面の鎖が、次数一の矢上の最初の非零積の項数だけで
+無限に区別できる（系\ref{cor:arity}）。さらに積分ペアリングに関する直交性を用いて
+星型の形式性を完全に判定する（定理\ref{thm:formal}）。
+
+\section{交円のコチェインと三項積}\label{sec:top}
+\subsection{符号と貼合せ}
+頂点を黒白交互に塗る。辺 $e$ の両端を $b(e),w(e)$ とし、
+共通の管状近傍を $N_e=S^1\times D^2$、その境界を $T_e$ と書く。
+両端への埋込みは向きと芯の向きを保つものとする。鎖なので球面の向きを順に選べる。
+$T_e$ 上で正のメリディアンを $m_e$、各側の Seifert 経線を
+$l_{be},l_{we}$ とし、
+\begin{equation}\label{eq:fr}
+              l_{we}=l_{be}+k_e m_e
+\end{equation}
+で整数 $k_e$ を定める。法平面の回転で任意の値を実現できる。
+頂点 $v$ における有向交円を $Z_{ve}$ とし、
+$\epsilon_v=1$（黒）、$-1$（白）とおく。
+辺を添字とする対称行列 $M$ を
+\begin{equation}\label{eq:link}
+ M_{ee}=k_e,\qquad
+ M_{ef}=\epsilon_v\lk_{Q_v}(Z_{ve},Z_{vf})
+\end{equation}
+で定める。後式は異なる二辺が $v$ を共有するときで、他の成分は零とする。
+交円の向きを反転すると対応する行と列の符号が変わる。
+
+二色の球面の非交和をそれぞれ一つの対象と見る。各球面上の Liouville 原始関数は
+辺ごとに定数だけずれるが、鎖に沿って定数を加えると全交円で一致する。従って和に
+境界を持つ相対円板の面積は零である。複素体積形式は各余接束上の標準自明化を
+用いて選べる。実際、共通管の芯で法平面を虚方向へ回す遷移の複素行列式は定数で、
+実の向きを保つフレームの変換は位相の巻き数を作らない。従って各重なりで
+自明化はホモトピックであり、三重の重なりはない。球面の grading は独立にシフトできる。
+
+向きに関しては \cite[\S 3]{Ono} の $\det\partial_\lambda\otimes O_{\rm Spin}$ の記述を使う。
+芯の接ベクトルと共通の法フレームで局所的なラグランジアン対は一定となり、
+法方向の一定の回転経路で行列式線は自明になる。両側の spin の比較では、
+Seifert フレームはともに一境界成分の Seifert 曲面から来る境界 spin を与える。
+法フレームの差は $\pi_1(SO(2))\to\pi_1(SO(3))$ の下で $k_e\bmod 2$ となる。
+よって偶数の貼合せでは双方の持ち上げが一致する。以後、交円上の向きの局所系の
+自明化を固定する。奇数の貼合せで背景類零を一律に仮定しない。
+ここで使う球面の向きは以下の形式的シフトの前のものである。
+端点の向きに合わせてフレームに固定した反射を施しても、
+円周に沿う spin の差の偶奇は変わらない。
+
+\subsection{二色への分割と三重積}
+\cite[定理1.3、注意1.4直後、付録A.1--A.3]{Ab} をこの二対象に適用する。
+交叉部分は $N_e$ の芯の非交和である。二対象の各々を連結成分の単位冪等元で分ける。
+これは自己射の模型での連結成分への制限に対応する。実際、自己射の比較写像の
+境界条件は各成分内にあり、次数零で各成分の単位を保存する。
+従って得られる模型は各球面を指定したものである。
+
+各管を三角形分割し、両側の外部へ延長して共通の頂点順序をとる。
+$\cc$ はその単体コチェインとする。
+シフト前の自己射は $\cc(Q_v)$、黒から白は $\cc(N_e)$、白から黒は
+$\cc(N_e,T_e)$ である。他の異なる頂点間の射は零である。積は制限、カップ積、
+相対コチェインの零延長 $i_{ve!}$ の合成である
+\cite[(2.4)--(2.13)、付録A.3]{Ab}。
+\cite[(2.16),(2.17)]{Ab} の符号を通常の dg 圏の符号に戻し、合成を右から左へ書く。黒に次数零、白に次数一の一次元ベクトル空間を付け、その間の写像を
+テンソルしてシフトする。積の符号は
+\[
+ (p\otimes u)(q\otimes v)=(-1)^{|u||q|}(p\smile q)\otimes uv.
+\]
+次数一の矢を $\alpha_e=1\otimes u_e$（黒から白）、
+$\beta_e=\tau_e\otimes u_e^{-1}$（白から黒）とする。ここで
+$\tau_e$ は正の法円板で積分が一の相対 Thom コサイクルである。
+各頂点の次数三のトレースを $\epsilon_v\int_{Q_v}$ とする。
+このとき次数一と逆方向の次数二は両端の積で同じ完全ペアリングを与える。
+例えば $\beta_e$ と絶対一コチェインのシフトとの積は黒で負号を持ち、
+逆順の白ではトレースの負号が同じ効果を持つ。
+
+\begin{proposition}\label{prop:massey}
+最小模型で次数一の矢同士の二項積は零である。三項積を第四の矢と対にした
+四次の巡回係数は $M$ である。すなわち頂点 $v$ から辺 $e$ を往復する長さ二の
+道を $q_{ve}$ とすると、四次の巡回語は
+\begin{equation}\label{eq:potential}
+ \Phi_M=\frac12\sum_e k_e q_{b(e)e}^2+
+     \sum_{v:\,\deg v=2} M_{ef}\,q_{ve}q_{vf}
+\end{equation}
+である。ここで $e,f$ は $v$ に接する異なる二辺である。
+\end{proposition}
+\begin{proof}
+二歩の行き先は同じ頂点か、距離二の頂点であり、いずれも次数二の射を持たない。
+$d h_{ve}=i_{ve!}\tau_e$ と取る。$H^2(S^3)=H^1(S^3)=0$ より存在し、
+完全項を除いて一意である。閉じた次数一の入力 $x,y,z$ に対して
+$dU_{xy}=xy$ と書くと、三重積の代表は
+$xU_{yz}+U_{xy}z$ である。これを三項積の全体符号の規約とする。
+次数一の積の消滅から不定性はない。
+
+黒の頂点を共有するとき、$\alpha_f,\beta_e,\alpha_e$ の順の三重積は、
+シフトの記号を省いて
+\[
+       -h_{be}|_{N_f}+\delta_{ef}h_{we}|_{N_e}
+\]
+である。左から $\beta_f$ を掛けるとさらに負号が付き、トレースは
+$\int_{N_f}\tau_f\smile(h_{be}|_{N_f}-\delta_{ef}h_{we}|_{N_f})$ となる。
+$e\ne f$ ならこれは $Z_{bf}$ 上の周期で、$Z_{bf}$ の張る鎖に
+$d h_{be}$ を評価すれば絡み数である。$e=f$ では差が閉じている。
+境界上で $h_{ve}$ のメリディアン周期は一、優先経線の周期は零である。
+後者は外部で張る曲面を使えばよい。従って差を $l_{we}$ で測ると
+\eqref{eq:fr} により $k_e$ となる。
+
+白の頂点を共有するとき、$\beta_f,\alpha_e,\beta_e$ の三重積は
+\[
+    -\tau_f\smile h_{we}|_{N_f}
+         +\delta_{ef} h_{be}|_{N_e}\smile\tau_e .
+\]
+左から $\alpha_f$ を掛ける符号と白のトレースの符号が相殺する。
+対角項では $\int_{Q_v}d(h_{ve}\smile h_{ve})=0$ により積の順を交換できる。
+従って対角は同じ $k_e$、非対角は白側の絡み数の負となる。
+閉路の他の始点については、四入力の $\Ainf$ 恒等式で内側の二項積がすべて消えるため、
+外側の二項積をトレースした二つの巡回表示が一致する。四次閉路は以上で尽きる。
+同一辺を二度往復する語の巡回微分には係数二が掛かるので \eqref{eq:potential} を得る。
+\end{proof}
+
+\section{リンク外部から得られる重み}\label{sec:weight}
+\begin{theorem}\label{thm:pure}
+各内点で二つの交円の絡み数が非零ならば、$\mc A_Q$ は
+$\mu^r=0$ $(r\ge4)$ を満たす狭義単位的な最小模型を持つ。
+その非単位入力に対する積は、次数一と二のペアリングおよび
+\eqref{eq:potential} の三項積だけである。コチェイン模型に関するこの主張は
+$\Q$ 上ですでに成立する。
+\end{theorem}
+
+\subsection{外部を置き換える}
+$E_v$ を $Q_v$ から各 $N_e$ の内部を取り除いた外部とする。
+$D_v=\prod_{e\ni v}\cc(N_e)$、$B_v=\prod_{e\ni v}\cc(T_e)$ とおく。
+第\ref{sec:top}節の自己射は厳密なファイバー積
+\begin{equation}\label{eq:pull}
+            \cc(E_v)\times_{B_v} D_v
+\end{equation}
+に等しい。各単体は少なくとも一方の部分複体に属するからである。
+辺への制限は射影、相対複体は $\ker(\cc(N_e)\to\cc(T_e))$、
+その零延長は $(0,\ldots,p,\ldots)$ である。この記述では自己射と辺の複体を
+同時に置換できる。まず正規化特異コチェインを同じ式に入れる。
+順序付き単体への評価は積と制限を保つ準同型である。これは各空間で擬同型であり、$D_v\to B_v$ は次数ごとに全射なので、
+核と \eqref{eq:pull} でも短完全列の比較により同型を誘導する。
+特異コチェイン全体で任意に零延長する操作は使わない。
+
+\begin{lemma}\label{lem:torus}
+$r=\deg(v)$ とする。定理の仮定のもとで、境界への制限が共通の
+$T_e$ の座標で群準同型となる写像
+$p_v:E_v\to (S^1)^r$ があり、有理コホモロジー同型を誘導する。
+\end{lemma}
+\begin{proof}
+メリディアンに双対な整数一次類を成分とする写像をとる。
+$r=1$ は結び目外部のホモロジーから従う。
+$r=2$ では Alexander 双対性により Betti 数は $1,2,1$ である。
+一方の境界上でメリディアンと優先経線は外部の一次ホモロジーの
+メリディアン基底で $(1,0),(0,\ell)$ に移る。
+従って二つの一次類の積はその境界上で非零となり二次を生成する。
+各境界への制限は、その整数行列を持つトーラス準同型にホモトピックである。
+境界のカラーでこのホモトピーを実行する。
+\end{proof}
+
+式 \eqref{eq:pull} の $\cc(E_v)$ を $\cc((S^1)^r)$ に置き換え、
+境界写像には $p_v|_{T_e}$ の引戻しを使う。引戻し $p_v^*$ は
+再び短完全列の比較で dg 準同値を与える。
+重要なのは、同じ管の両側を別々に置き換えても $\cc(N_e)$ とその相対イデアルは
+共通のまま残ることである。
+
+\subsection{自己写像と高次積}
+全トーラスで四乗写像をとり、管の経線とメリディアンの積座標で
+$(x,\rho e^{i\theta})\mapsto(x^4,\rho e^{4i\theta})$ とする。
+連続性だけで十分である。境界で両側の図式が厳密に可換なので、引戻しは上の dg 圏の自己関手を与える。
+黒から白の射ではさらに $2$ 倍、逆向きでは $1/2$ 倍する。これは対象ごとの
+スカラーによる共役である。自己射の三次は
+\[
+ \operatorname{coker}\bigl(H^2((S^1)^r)\oplus\textstyle\bigoplus_{e\ni v}H^2(N_e)
+ \longrightarrow\textstyle\bigoplus_{e\ni v} H^2(T_e)\bigr)
+\]
+だから四乗写像は $16$ 倍する。絶対複体の零次と一次では $1,4$ 倍、
+相対複体の二次と三次ではメリディアン円板の次数も考慮して $4,16$ 倍である。
+結局、シフトとスカラー共役を含めたコホモロジー作用は
+\begin{equation}\label{eq:weights}
+                2^{w(j)},\qquad
+          (w(0),w(1),w(2),w(3))=(0,1,3,4)
+\end{equation}
+となる。
+
+\begin{proof}[定理\ref{thm:pure}の証明]
+体上で各射複体の単位を保つ分裂を選び、最小模型と自己関手 $F$ を移す
+\cite[定理2.3とその直後]{Keller}。単位を含む高次成分は零とする。
+$F^1$ は \eqref{eq:weights} なので可逆で、テンソル長で帰納すれば
+$F$ は余代数自己同型である。
+$r\ge2$ の成分 $F^r$ は次数 $1-r$ である。
+単位以外の入力の次数を $1+a_i$ とすれば、出力次数は $1+\sum a_i$。
+$\sum a_i=0,1,2$ の各場合の入力重みの和は順に
+$r,r+2,r+3$ または $r+4$ であり、出力重み $1,3,4$ のいずれとも
+対応する場合には一致しない。
+従って $G^1=1$ で第 $r$ 成分だけを新たに指定する座標変換によって
+$F^r$ を消せる。実際、低い成分を消した後の $GFG^{-1}$ の第 $r$ 成分は
+\[
+        F^r + G^r (F^1)^{\otimes r}-F^1G^r
+\]
+であり、上の固有値差で割ればよい。各テンソル長で有限回で安定する。
+構造も同時に移すと、全演算が重みを保つ。
+$\mu^r$ の出力次数は $2+\sum a_i$ なので、全入力が次数一なら $r=3$、
+一つが次数二なら $r=2$ だけが可能である。
+最後に三項積の矢上の値は、一次部分が恒等の座標変換で変わらない。
+二項積の補正は次数一同士の積を含むからである。
+従って命題\ref{prop:massey}の値がそのまま残る。
+\end{proof}
+
+\section{直線配置の単純対象}\label{sec:B}
+$\ell_i$ とは別の記号で、直線の方程式を $F_j=s+t_j z$ $(0\le j\le n)$ とする。
+有限個の相異なる $t_j$ をとれるように座標を選んだ。
+$\Delta_i=t_i-t_{i-1}$ とする。添字を巡回させる箇所では $\Delta_0=t_0-t_n$ とする。
+\begin{theorem}\label{thm:B}
+$f=\prod F_j$ に対する $\mc B_f$ は定理\ref{thm:pure}と同じ形の最小模型を持つ。
+四次式の行列 $D(t)$ は辺 $1,\ldots,n-1$ を添字として
+\begin{equation}\label{eq:Dt}
+   D_{ii}=\frac1{\Delta_i}+\frac1{\Delta_{i+1}},\qquad
+   D_{i,i+1}=D_{i+1,i}=-\frac1{\Delta_{i+1}}
+\end{equation}
+であり、それ以外の成分は零である。三項積の全体符号は次数二と三の
+同時符号変更で調整する。
+\end{theorem}
+
+\subsection{巡回箙の表示}
+まず $P=\C[s,z]$ 上で計算する。頂点 $0,\ldots,n$ を巡回的に並べ、
+辺 $i$ に $a_i:i\to i+1$ と $b_i:i+1\to i$ を置く。
+本節で道の語は進む順に左から右に書く。
+$x_i=a_ib_i$, $y_i=b_ia_i$ とおく。
+Evans--Lekili \cite[\S 2.1、系4.6,4.7]{EL} によるタイリング束の
+自己準同型代数は、左右の規約をそろえると
+\begin{equation}\label{eq:Lambda}
+ \Lambda=P\overline Q/(x_i-F_i e_i,\ y_i-F_i e_{i+1})_{0\le i\le n}.
+\end{equation}
+ここで \cite[\S 4.3]{EL} の行列座標を $x_j^{\rm EL},y_j^{\rm EL}$ とし、
+$u=\prod_j y_j^{\rm EL}$、$v=\prod_j x_j^{\rm EL}$ と名付ける。
+二切断 $\sigma_i=\prod_{j<i}x_j^{\rm EL}$、$\tau_i=\prod_{j\ge i}y_j^{\rm EL}$ は
+一般点で $[\sigma_i:\tau_i]=[\prod_{j<i}F_j:u]$ となり、冒頭の解消の順序に合う。
+頂点零は構造層に対応する。頂点 $j\ge1$ に対応する直線束は $C_i$ 上で
+次数 $\delta_{ij}$ なので \cite[系4.5の証明]{EL}、
+$S_i$ は $i$ 番の単純加群に移る。実際、導来 Hom で残るのは
+$H^1(\mathbb P^1,\OO(-2))$ のシフトだけである。
+\cite[命題3.5.7]{VdB} も参照されたい。
+以下の多項式環上の結果は中心の原点での完備化後も成り立つ。
+$\Lambda$ は中心上有限で、中心の完備化は平坦である。以下の有限生成射影分解と
+その自己 Hom 複体を基底変換すると、元の自己 Hom からの dg 射は
+コホモロジーが原点に台を持つ有限長加群なので擬同型となる。
+幾何側でも完全複体 $S_i$ 同士の導来 Hom は固有射に関する平坦基底変換と
+同じ台の条件から不変である。
+
+$L_i=x_i-y_{i-1}$ と置く。矢を次数一、$s,z$ を次数二とすると
+\begin{equation}\label{eq:aff}
+               \Lambda=\Jac(\Psi),\qquad
+               \Psi=\sum_{i=0}^n\frac{L_i^2}{2\Delta_i}
+\end{equation}
+が成り立つ。実際、巡回微分は $Z=\sum_i L_i/\Delta_i$ が矢と可換という関係
+そのものである。各頂点で
+$x_i-t_iZe_i=y_{i-1}-t_{i-1}Ze_i$ となるので、
+$S=\sum_i(x_i-t_iZe_i)$ も中央にある。
+$s,z$ に $S,Z$ を代入すると \eqref{eq:Lambda} の逆写像を得る。
+Jacobi 代数の表示だけから単純対象の高次積を仮定しない。以下でそれを計算する。
+
+\subsection{分解と bar 複体}
+矢の両側加群を $V$、頂点環を $K=\prod\C e_i$、
+三次関係の空間を $R\subset V^{\otimes_K3}$ とする。
+$r_a=\pd_a\Psi$ は矢 $a$ の逆向きの関係で、互いに異なる端点の組を持ち、
+隣の辺を通る項があるので非零である。従って全 $r_a$ が $R$ の基底をなす。
+各頂点に対して
+\[
+       w_i=\sum_{a:\,s(a)=i} a r_a
+           =\sum_{b:\,t(b)=i} r_b b
+                \in (V\otimes_K R)\cap(R\otimes_K V)
+\]
+と書く。ここだけ $s(a),t(a)$ は始点と終点を表す。
+等号は巡回微分の定義からテンソル代数で成立する。
+$U=\bigoplus_i\C w_i$ とする。
+
+\begin{lemma}\label{lem:res}
+次は右加群としての $K$ の次数付き極小分解である。テンソル積は $K$ 上でとる。
+\[
+ 0\to U\otimes\Lambda\to R\otimes\Lambda
+ \to V\otimes\Lambda\to\Lambda\to K\to0 .
+\]
+\end{lemma}
+\begin{proof}
+左端では $w_i=\sum r_b b$ の最後の一文字を、次では関係の最初の一文字以外を、
+その次では矢を右側の係数に掛ける。合成は関係により零である。
+$V\otimes\Lambda$ での完全性は、関係イデアルの各項 $p r_a q$ を
+一文字目で切ると $p$ が正長の項は消え、$p$ が長さ零の項だけが残ることによる。
+\eqref{eq:Lambda} で直後の引返しを $F_i$ で除去すると、重なりは
+$a_i b_i a_i$ と逆向きだけで両方の簡約が一致する。
+従って引返しのない道が $P$ 基底である。各矢の左乗法は対応する成分上で
+逆矢を掛ければ非零多項式倍となるから単射であり、左端が完全である。
+巡回シフト行列を $C$、$M_0=C+C^{-1}$ とすれば、この基底から行列 Hilbert 級数は
+\[
+ H(q)=\frac{I+\sum_{j\ge1}(C^j+C^{-j})q^j}{(1-q^2)^2}
+     =(I-M_0 q+M_0 q^3-Iq^4)^{-1}.
+\]
+これは残る一箇所のホモロジーが各次数で零であることを示す。
+全ての写像の係数は正次数である。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:B}の証明]
+分解から $\Ext^j_\Lambda(K,K)$ の内部次数の絶対値は
+$j=0,1,2,3$ に対して $0,1,3,4$ である。
+内部次数を保つ分裂をとれば、定理\ref{thm:pure}と同じ重み計算が使える。
+残る係数を確認する。相対被約 bar 複体で、第 $j$ 槽と次を掛ける符号を
+$(-1)^{j-1}$ とする。$\Tor$ の次数 $1,2,3$ の代表はそれぞれ
+\[
+ [a],\qquad \sum [p_1|p_2p_3],\qquad
+           \sum [p_1|p_2p_3|p_4],
+\]
+ここで和はそれぞれ $r_a=\sum p_1p_2p_3$、
+$w_i=\sum p_1p_2p_3p_4$ の線型展開を意味する。
+第二の代表は $\sum [p_1p_2|p_3]$ と同じ類である。
+内部次数三の二槽の二成分から $V^{\otimes_K3}$ に語を戻して加えると
+境界は零に移り、関係そのものが回収される。第三の代表は
+$w_i$ の二通りの表示からサイクルである。分割余積が
+$\sum a\otimes r_a$ と $\sum r_b\otimes b$ を与えるので非零である。
+補題\ref{lem:res}の次元比較によりこれらが基底で、双対の二項積は両端での
+完全ペアリングになる。
+
+二次関係がないので、bar 複体の縮約で $[pq]\mapsto[p|q]$ をホモトピーにとれる。
+分割余積の転送で第二の代表に対する三項余積を計算すると、
+一文字の槽にはホモトピーが零で、二文字の槽を分ける木だけが残る。
+結果は一様な符号を除き $R\hookrightarrow V^{\otimes_K3}$ である。
+これは bar 分解の余積を双対化した自己 Ext の転送に等しい。
+各内部次数は有限次元であり、双対を積で取ってもコホモロジーには上記の四次数しかない。
+従って三項積は $\Psi$ の巡回微分の係数を持つ。反対箙の規約では全道を反転して
+逆矢に命名し直せば同じ式になる。
+頂点 $1,\ldots,n$ の単純対象に制限すると、頂点零を通る巡回語は消え、
+\[
+        \Phi_{D(t)}=\sum_{i=1}^n\frac{(x_i-y_{i-1})^2}{2\Delta_i},
+             \qquad x_n=y_0=0
+\]
+を得る。従って \eqref{eq:Dt} が成り立つ。
+\end{proof}
+
+
+\section{直線配置の実現と複比}\label{sec:rat}
+四次式の三重対角行列 $D$ の対角を $d_i$、上副対角を $c_i$ と書き、
+それらがすべて非零のとき
+\[
+              r_i(D)=d_i d_{i+1}/c_i^2,\qquad 1\le i\le n-2
+\]
+とおく。矢の基底変換による各往復道のスカラー倍は対角合同を与える。
+また、次数二と三の共通のスカラー倍は三項積の係数を一様に変えることを許す。
+
+\begin{lemma}\label{lem:ratio}
+上記の行列が与える、四項以上の積を持たない標識付き最小模型の同型類は
+$r_i$ の列で決まる。標識付き $\Ainf$ 準同値に対してもこの列は不変である。
+\end{lemma}
+\begin{proof}
+二つの行列 $D,D'$ をとる。$D'=h\,\mathrm{diag}(v_i)D\,\mathrm{diag}(v_i)$
+となるよう $v_1=1$、$h=d'_1/d_1$ とし、
+$v_{i+1}=c'_i/(h v_i c_i)$ と逐次定める。残る対角の一致は $r_i$ の一致から従う。
+各辺で片方向の矢を $v_i$ 倍し、逆方向の次数二の双対基底を調整することで
+この合同を実現できる。
+逆に、一次成分は各一次元の矢空間を保つ。二項積の保存と非退化性より、
+各頂点の三次生成元に作用する定数は隣同士で等しい。三項積の矢上の値に
+二次成分の補正はない。従って行列の変換は上記の形に限られる。
+\end{proof}
+
+\eqref{eq:Dt} から直接
+\begin{equation}\label{eq:ratio}
+ r_i(D(t))=
+ \frac{(t_{i+1}-t_{i-1})(t_{i+2}-t_i)}
+      {(t_i-t_{i-1})(t_{i+2}-t_{i+1})}.
+\end{equation}
+これは四点を $(1,0,\infty,\la)$ に送ると $\la$ になる規約の複比である。
+最初の三点を $1,0,\infty$ に固定すると、各式は次の点について一次分数式で、
+既知の三点が異なるから可逆である。従って $r_i$ がすべて有理であることと、
+順序付き配置全体が有理化できることは同値である。
+また、連続する添字の区間 $[i,j]$ について
+\begin{equation}\label{eq:minors}
+ \det D(t)_{[i,j]}=
+     \frac{t_{j+1}-t_{i-1}}{\prod_{a=i}^{j+1}\Delta_a}
+\end{equation}
+である。これは最終行に関する三重対角行列式の二項漸化式に代入して分かる。
+特にすべての対角成分も非零である。
+
+\begin{proposition}\label{prop:construct}
+有理化できる順序付き直線配置は、偶数の貼合せ係数を持つ球面の鎖で実現できる。
+\end{proposition}
+\begin{proof}
+射影座標を変えてすべての $t_i$ を有限な有理数にする。
+$D(t)$ に正の共通整数を掛けて、対角成分を偶数、副対角成分を非零整数とする。
+各内点で必要な符号付き絡み数 $m$ は二成分トーラスリンク $T(2,2|m|)$ の
+向きを選んで実現できる。各成分は自明な結び目である。端の球面にも自明な結び目を置き、
+\eqref{eq:fr} の貼合せを独立に選ぶ。
+定理\ref{thm:pure}, \ref{thm:B} と補題\ref{lem:ratio} が求める準同値を与える。
+\end{proof}
+
+\begin{example}
+$n=3$ なら \eqref{eq:ratio} は \eqref{eq:lambda} に一致する。
+$\la=a/b\ne 0,1$ に対し $(2a,2b,2b)$ が使える。
+$\la$ は順序付きの値であり、順序を忘れた四点集合には
+$256(1-\la+\la^2)^3/(\la^2(1-\la)^2)$ が対応する。
+後者の不変量から区別できない順序を、指定した核が区別し得る。
+\end{example}
+
+\section{直線化の必要性}\label{sec:necessity}
+\subsection{有限ジェットと縮約代数}
+座標を選び、単元を吸収して $f_i=s+h_i(z)$、
+$h_i(z)=t_i z+O(z^2)$ と書く。$d=n+1$ とする。
+\begin{lemma}\label{lem:jets}
+二つの順序付き配置の $h_i$ がすべて次数 $d-3$ まで一致し、
+かつ一次の項も一致すれば、恒等な一次部分を持つ形式座標変換で互いに移る。
+\end{lemma}
+\begin{proof}
+$r\ge\max(2,d-2)$ とし、次数 $r-1$ まで一致しているとする。
+次数 $r$ の斉次多項式 $P_r,Q_r$ を用いて $(s,z)$ に $(P_r,Q_r)$ を加えると、
+枝上の方程式の次数 $r$ の補正は
+$P_r(-t_i,1)+t_i Q_r(-t_i,1)$ となる。
+この形の多項式は次数 $r+1$ 以下を尽くすので $d$ 点上の任意の値を補間できる。
+各段階で逆変換も使える。合成は極大イデアル進位相で収束する。
+\end{proof}
+
+この補題により $h_i$ を多項式としてよい。枝ごとの単元は積を $u$ または $v$ に吸収でき、
+順序付きの部分積で定まる解消も保たれる。
+\cite[系4.7、\S 6.2]{EL} を適用して原点で完備化する。
+$\Lambda_f$ を \eqref{eq:Lambda} に $F_j=s+h_j(z)$ を入れた完備代数とする。
+各枝は滑らかであるため順次の小解消は滑らかである。実際、最初に $(u,F_0)$ を
+吹き上げると、一方のチャートは $F_0=u a$ と $v=a\prod_{j>0} F_j$ で滑らかであり、
+他方には $u=bF_0,\ b v=\prod_{j>0}F_j$ が残る。これを反復する。
+原点での特異点は孤立し、一般超平面切断は $A_n$ 型である。
+構造層を経由する射を法とした縮約代数は
+\[
+                    A_f=\Lambda_f/\Lambda_f e_0\Lambda_f
+\]
+である。これは有限次元である。実際、原点以外では解消が同型で、局所自由層は
+局所的に構造層の和になり、中心上有限な商の台が原点に限られるためである。
+
+\begin{lemma}\label{lem:ordinary}
+$\mc B_f$ の標識付き準同値類は、$A_f$ の標識付き同型類を決定する。
+その根基フィルトレーションの三次までの関係は \eqref{eq:Dt} の巡回微分である。
+\end{lemma}
+\begin{proof}
+$\mc B_f$ の対象の有限回の拡大閉包をとる。タイリング同値により、これは
+$\Lambda_f$ の有限長加群で組成因子が頂点 $1,\ldots,n$ に限られるものの圏である。
+実際、心の中の拡大は三角形で実現され、逆にそのような三角形の中項は心に属する。
+頂点零成分を取る操作は完全なので、これは有限次元 $A_f$ 加群の圏である。
+従って各単純対象の射影被覆の直和の自己準同型環から基本代数を復元できる。
+
+関係も明記する。$g_i=h_i-h_{i-1}$ の合成逆級数を $G_i$ とする。
+$G_i'(0)=1/\Delta_i$ である。$\Lambda_f$ の矢による完備表示では
+$Z=\sum_i G_i(L_i)$ の中心性がちょうど必要な関係である。
+実際、各頂点で $L_i=g_i(z)e_i$ であり、逆に $Z$ が中心なら
+$S=\sum_i(x_i-h_i(Z)e_i)$ が \eqref{eq:aff} と同じ計算で中心となる。
+この議論で用いる二つの完備化は一致する。
+中心の極大イデアルは矢イデアルに含まれ、その中心での特殊ファイバーでは
+引返しと一周する道が零なので矢イデアルは冪零になるからである。
+ここで一周の道の和は向きごとに $u,v$ である
+\cite[系4.6の証明]{EL}。
+従って $H_i'=G_i,\ H_i(0)=0$ として $\sum_i H_i(L_i)$ の巡回微分が全関係を与える。
+頂点零を消すと定理\ref{thm:B}の末尾と同じ制限を加えることになる。
+この表示の矢イデアルは根基であり、三次関係は四次式の微分から得られる。
+それより高次の項は三次以下に寄与しない。
+\end{proof}
+
+\begin{lemma}\label{lem:core-relation}
+標識付き準同値 $\mc A_Q\simeq\mc B_f$ があれば、すべての $k_i$ と
+内点の絡み数は非零で、$r_i(M)=r_i(D(t))$ である。
+\end{lemma}
+\begin{proof}
+核の最小模型の中でも同じ拡大閉包を計算する。
+シフトなしの有限直和に狭義上三角の次数一行列 $\delta$ を入れた
+twisted complex を考える。方程式は
+$\sum_{r\ge2}\mu^r(\delta,\ldots,\delta)=0$ である。
+従ってこれは、次数一の矢に行列を割り当て、各次数二成分でこの式を関係とする
+完備道代数の冪零表現である。逆に冪零表現は矢イデアルの冪による旗を選べば
+この形になる。次数零の射は頂点ごとの行列だけで、狭義単位性より閉条件は
+通常の可換条件である。負次数の射はない。三角行列を一段ずつ分ければ
+まさしく有限拡大であり、逆に拡大の錐はこの形を保つ。
+
+この圏で根基長が四以下の対象は、矢イデアルの四乗を零とした有限次元代数の
+加群圏である。根基長は単純商を用いて圏から読めるので、仮定の同値により
+この切断代数と $A_f/\rad^4 A_f$ が頂点を保って同型である。
+命題\ref{prop:massey}より前者の三次関係は $\pd\Phi_M$ である。
+従って両者で矢空間のスカラー変換を除き、三次の関係部分空間が一致する。
+これは次数付き随伴環で見ればよく、矢の高次の取り替えは影響しない。
+
+辺 $i$ の向きを一つ固定すると、その向きの両端を持つ三次関係は逆矢での微分一本である。
+自己往復項の係数は $d_i$、隣辺 $j$ を往復する項の係数は $c_{\min(i,j)}$ である。
+B側では各係数が非零なので、A側でも同じである。
+隣接辺 $i,i+1$ で、自己往復項と互いの往復項との係数比をそれぞれ取り、
+掛け合わせると、関係の行ごとの定数も矢の基底変換も消える。
+得られるのが $d_i d_{i+1}/c_i^2$ である。
+\end{proof}
+
+\subsection{平面曲線の芽に戻る}
+\begin{proof}[定理\ref{thm:main}の証明]
+十分性は命題\ref{prop:construct}と、座標変換が順序付き小解消を移すことによる。
+逆に実現があれば補題\ref{lem:core-relation}と式 \eqref{eq:ratio} によって
+接線は有理化できる。$f^{\rm lin}=\prod_i(s+t_i z)$ とおく。
+非零絡み数により定理\ref{thm:pure}が使え、定理\ref{thm:B}と
+補題\ref{lem:ratio}から同じ核の圏は $\mc B_{f^{\rm lin}}$ にも準同値である。
+従って補題\ref{lem:ordinary}から $A_f\simeq A_{f^{\rm lin}}$。
+両方とも完備局所孤立 cDV 特異点の滑らかなクレパント解消から来るので、
+Jasso--Keller--Muro \cite[定理3.1.1直後の Conjecture A の証明]{JKM} により
+$R_f\simeq R_{f^{\rm lin}}$ を得る。
+
+最後の脱懸垂を直接示す。$g=f^{\rm lin}$ と書く。
+同型を四変数の形式座標変換に持ち上げると、単元 $a$ に対して
+\[
+       UV-g(S,Z)=a(uv-f(s,z))
+\]
+となる。両環の埋込み次元が四なので、生成元の持ち上げの一次部分は可逆である。
+$d\ge3$ より二次形式の根基が $s,z$ 平面で、$u=v=0$ への制限を添字 $0$ で表すと
+$(S_0,Z_0)$ は形式座標、$\pd(U,V)/\pd(u,v)$ は可逆である。
+等式を $u,v$ で微分して制限すると、$g$ の偏微分は位数 $d-1$ 以上であり、
+$U_0,V_0$ はともに位数 $d-1$ 以上となる。ゆえに
+\[
+       g(S_0,Z_0)=a_0 f+O((s,z)^{2d-2}).
+\]
+接線を対応させて $f$ の一枝に制限すると、他の $d-1$ 因子の位数は一であるから、
+対応する因子はその枝上で位数 $d-1$ 以上となる。従って対応する枝は次数 $d-2$ まで
+一致する。補題\ref{lem:jets}で全枝を同時に移せる。枝の対応が置換を含んでも、
+直線化は各枝をそれぞれの接線に移すように一次部分の逆で補正できる。
+\end{proof}
+
+\begin{corollary}
+$n=3$ では有理複比が唯一の条件である。$n=4$ では既に、有理接線を持つが
+実現できない例がある。
+\end{corollary}
+\begin{proof}
+四枝の場合は補題\ref{lem:jets}を用いる。五枝の場合
+\[
+          f=s(s+z)(s+2z)(s+3z)(s+4z+z^2)
+\]
+をとる。一次部分を恒等にした直線化は最初の四枝の上で
+$P_2(-t,1)+tQ_2(-t,1)$ が $t=0,1,2,3$ で消えることを要求する。
+三次以下のため恒等的に零となり、$t=4$ の二次係数を消せない。
+\end{proof}
+
+\begin{remark}
+標識付き直線配置に対する有理性の必要性だけなら、より一般の球面列にも適用できる。
+次数一に関する Hom 空間が同じ形で、有理数体に降りる最小模型があれば、
+三次関係の二つの係数比の積も有理数である。
+一方、直線化の必要性にはリンク外部を用いた重みの構成が必要である。
+\end{remark}
+
+
+\input{sections/zero}
+\input{sections/milnor}
+\input{sections/formality}
+
+\section{残された問題}
+本稿の二つの計算の分岐点は、外部の一次コホモロジーの積である。
+二成分の絡み数が非零のときはトーラスへの置換で鎖の積が決まる。
+一方、絡み数と貼合せ係数が消えると、交円を囲む経線の高次の情報が現れる。
+後者の場合、最初の非零項より後の経線の展開には基点やメリディアンの選択が入る。
+これを $\Ainf$ 座標変換の自由度と比較できるかが次の問題である。
+
+また、通常多重点の実現定理から wrapped 圏を復元するには、
+核の列による Koszul 双対がどの完備化を計算しているか、そして完備化の外に
+どの表現が残るかを知る必要がある。標識付きの同値から直ちに
+全空間のミラー対称性やシンプレクティック同型を導くことはできない。
+
+\newcommand{\pre}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begingroup\small
+\begin{thebibliography}{GNS}
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
+\bibitem[Ab]{Ab} M.~Abouzaid,
+A topological model for the Fukaya categories of plumbings, \pre{0904.1474v3}.
+\bibitem[AL]{AL} J.~Asplund and Y.~Li,
+Persistence of unknottedness of clean Lagrangian intersections, \pre{2501.09110v2}.
+\bibitem[CKV]{CKV} F.~Cachazo, S.~Katz and C.~Vafa,
+Geometric transitions and $N=1$ quiver theories, \pre{hep-th/0108120}.
+\bibitem[CM]{CM} T.~Cochran and P.~Melvin,
+The Milnor degree of a three-manifold, \pre{0902.1731}.
+\bibitem[CST]{CST} J.~Conant, R.~Schneiderman and P.~Teichner,
+Cochran's $\beta^i$ invariants via twisted Whitney towers, \pre{1607.01722}.
+\bibitem[EL]{EL} J.~D.~Evans and Y.~Lekili,
+Noncommutative crepant resolutions of $cA_n$ singularities via Fukaya categories,
+\pre{2307.06592v3}.
+\bibitem[GNS]{GNS} S.~Gubser, N.~Nekrasov and S.~L.~Shatashvili,
+Generalized conifolds and 4d $N=1$ SCFT, \pre{hep-th/9811230}.
+\bibitem[JKM]{JKM} G.~Jasso, B.~Keller and F.~Muro,
+The Donovan--Wemyss conjecture via the derived Auslander--Iyama correspondence,
+\pre{2301.11593v3}.
+\bibitem[Kel]{Keller} B.~Keller, $A_\infty$ algebras, modules and functor categories, \pre{math/0510508}.
+\bibitem[MM]{MM} B.~Mellor and P.~Melvin,
+A geometric interpretation of Milnor's triple linking numbers, \pre{math/0110001}.
+\bibitem[MY]{MY} J.-B.~Meilhan and A.~Yasuhara,
+Whitehead double and Milnor invariants, \emph{Osaka J. Math.} \textbf{48} (2011), 371--381.
+\href{https://doi.org/10.18910/7789}{doi:10.18910/7789}.
+\bibitem[Ono]{Ono} K.~Ono, Sign convention for $A_\infty$-operations in Bott--Morse case,
+\pre{2504.20489}.
+\bibitem[Po]{Po} R.~Porter,
+Milnor's $\bar\mu$-invariants and Massey products,
+\emph{Trans. Amer. Math. Soc.} \textbf{257} (1980), 39--71.
+\href{https://doi.org/10.1090/S0002-9947-1980-0549154-9}{doi:10.1090/S0002-9947-1980-0549154-9}.
+\bibitem[SW]{SW} I.~Smith and M.~Wemyss,
+Double bubble plumbings and two-curve flops, \pre{2010.10114v2}.
+\bibitem[Tu]{Tu} V.~G.~Turaev,
+\href{https://www.mathnet.ru/eng/znsl2029}{Milnor invariants and Massey products},
+\emph{J. Soviet Math.} \textbf{12} (1979), 128--137.
+\bibitem[VdB]{VdB} M.~Van den Bergh,
+Three-dimensional flops and non-commutative rings, \pre{math/0207170}.
+\bibitem[XL]{XL} B.~Xie and Y.~Li,
+Plumbings of lens spaces and crepant resolutions of compound $A_n$ singularities,
+\pre{2511.22837v2}.
+\bibitem[Zh]{Zh} H.~Zhang,
+Local forms for the double $A_n$ quiver, \pre{2412.10042v3}.
+\end{thebibliography}
+\endgroup
+\end{document}

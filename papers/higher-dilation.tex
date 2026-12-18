@@ -1,0 +1,390 @@
+% 2026-12-18 v0.1
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{仮定}
+\renewcommand{\proofname}{証明}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\HN}{\mathrm{HN}}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\SH}{\mathrm{SH}}
+\newcommand{\SC}{\mathrm{SC}}
+\newcommand{\oc}{\mathrm{OC}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\ssq}{\mathrm{ss}}
+\newcommand{\hpull}{\mathop{\times}\limits^{h}}
+\newcommand{\pre}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{巻き付き深谷圏の零次代数と higher dilation}
+\author{}
+\date{2026年12月18日\quad v0.1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+有限型 Weinstein 多様体の巻き付き深谷圏が非正次数の dg 代数で表されるとする。
+零次コホモロジー代数が有限次元ならば、標数零で幾何的単位は完備周期的シンプレクティックコホモロジーにおいて消え、すべての Gutt--Hutchings 容量が有限になる。
+応用として、有限基本群を持つ閉スピン多様体の余接束を点で plumbing した場合を扱う。
+さらに零次代数が曲線上の行列環と有限個の点でのみ異なる場合にも同じ結論を得る。
+線型 multi-bubble plumbing については、通常の巻き付き深谷圏に対する
+Xie--Li の次数付き商模型を仮定して、消滅サイクルの傾きが重複する場合も扱う。
+\end{abstract}
+
+\section{問題と主結果}
+
+$X$ を実次元 $2d>0$ の連結な有限型 Weinstein 領域、$M$ をその完備化とする。
+$c_1(M)=0$ とし、整数次数を固定する。係数は $\CC$、背景類は零とし、
+通常の巻き付き深谷圏 $\WW(M)$ を用いる。容量の有限性には実係数または有理係数でも同じ結論を得る。
+以下の森田同値は dg または $A_\infty$ 圏の意味でとる。
+
+\begin{theorem}\label{th:main}
+$\WW(M)$ は単位的 dg 代数 $A$ と森田同値で、$H^i(A)=0$ $(i>0)$ とする。
+$R=H^0(A)$ が次のいずれかを満たすと仮定する。
+\begin{enumerate}
+\item $R$ は有限次元である。
+\item $d\geq 2$ であり、$R$ から滑らかなアフィン曲線および点の座標環上の行列環の有限直積 $B$ への単位的準同型がある。その核は冪零で、像 $R'\subset B$ は $B$ の有限余次元両側イデアルを含む。
+\end{enumerate}
+このとき $M$ は higher dilation を持ち、各 $k\geq 1$ について
+$c_k^{\mathrm{GH}}(X)<\infty$ である。
+\end{theorem}
+
+Li \cite[命題59の後、194頁]{Li} は単連結な閉スピン多様体の余接束を
+木に沿って点で plumbing したときの higher dilation の存在を問うた。
+第\ref{sec:point}節では Karabas--Lee の模型を用いてこの問いに答える。
+頂点多様体の基本群は有限であればよく、箙に閉路があってもよい。
+
+Xie--Li \cite[命題47の直後]{XL} は実次元6の multi-bubble plumbing の第一容量の有限性を問うている。
+Faisal--Li \cite[命題56の後]{FL} はこの例で higher dilation の存在を問題にしている。
+第\ref{sec:bubbles}節では Xie--Li の生成元計算と局所化を仮定してこの問いに答える。
+その適用に際しては、Seidel 元の固有値を一つに固定する必要がない。
+
+動機となる先例は Frauenfelder--Pajitnov \cite[命題6.1、系6.2]{FP} による
+有理的に非本質的な多様体の余接束の研究である。彼らは Goodwillie の定理を
+自由ループ空間に適用して基本類の像の消滅を導いた。
+余接束の higher dilation と有理的非本質性の同値は Zhao の結果として
+\cite[命題43の後]{FL} に記されている。本稿では Goodwillie の定理を
+巻き付き深谷圏の代数模型に適用する。
+鍵となるのは、負巡回ホモロジーから周期巡回ホモロジーへの写像の像である。
+任意の完全 Calabi--Yau 構造から得られる標識写像の値は可逆元にとどまり得る
+\cite[命題4]{Li}。単位そのものを扱うため、Ganatra の同変開閉写像を使い、
+次数零で完備化から周期化への写像全体が消えることを示す。
+
+\section{単位の消滅判定}\label{sec:test}
+
+ホモロジー次数を用い、混合複体 $(C,b,B_{\mathrm{Connes}})$ に対し
+$u$ の次数を $-2$ とする。負巡回複体と周期巡回複体を順に
+\[
+ C[[u]],\qquad C((u))=C[[u]][u^{-1}],\qquad
+ \partial=b+uB_{\mathrm{Connes}}
+\]
+と書き、ホモロジーを $\HN_j,\HP_j$ と記す。通常の巡回複体は
+$C((u))/uC[[u]]$ である。各係数は通常の Hochschild 鎖であり、
+$u$ の正の冪の方向のみ直積を取る。
+混合複体の森田不変性には \cite[定理5.2]{Keller} を用いる。
+実際、混合複体の擬同型は $u^r$ による有限商で擬同型となり、
+各次数で全射の塔の逆極限を取った後も擬同型である。さらに $u$ を逆にできる。
+
+閉弦側はコホモロジー次数を用い、$|u|=2$ とし、
+$\partial_{\mathrm{eq}}=\delta_0+u\delta_1+\cdots$ と書く。
+$\SC^*(M)$ を先に形成し、その後に冪級数を取る。
+各有限の傾きで周期化してから直極限を取る操作とは区別する。
+ここでいう higher dilation とは
+\[
+ 1\in H^0(M)\longmapsto 0\in
+ H^0\bigl(\SC^*(M)((u)),\partial_{\mathrm{eq}}\bigr)
+\]
+が同変 PSS 写像で成り立つことをいう
+\cite[定義29]{Li}\cite[定義42]{FL}。
+
+\begin{lemma}\label{lem:unit}
+定理\ref{th:main}の多様体と森田模型に対し
+$\HN_d(A)\to\HP_d(A)$ が零ならば、higher dilation が存在し、すべての容量 $c_k^{\mathrm{GH}}(X)$ は有限である。
+\end{lemma}
+\begin{proof}
+有限型 Weinstein 多様体に対して開閉写像は同型である
+\cite[定理1.4と式 (2)]{CDRGG}。従って Ganatra の定理
+\cite[系1、定理3、式 (4.65)--(4.68)]{Gan} により、次の図式が可換である。
+\[
+\begin{array}{ccc}
+ \HN_d(A)&\longrightarrow&\HP_d(A)\\
+ \downarrow\scriptstyle{\oc^-}&&\downarrow\scriptstyle{\oc^\infty}\\
+ H^0(\SC^*(M)[[u]],\partial_{\mathrm{eq}})
+ &\longrightarrow&H^0(\SC^*(M)((u)),\partial_{\mathrm{eq}}).
+\end{array}
+\]
+縦の写像は同型であり、上段の次数 $d$ は \cite{Gan} の
+コホモロジー表示では $-d$ である。仮定によって下段の写像全体が零となる。
+特に同変 PSS 写像で左下に送った単位 $\widetilde 1$ は右下で零になる。
+この議論には $\widetilde 1$ の左上での原像を特定する必要がない。
+
+各 $k\geq1$ に対してこの等式に $u^{1-k}$ を掛け、
+$\SC^*(M)((u))/u\SC^*(M)[[u]]$ へ射影する。
+これで定数軌道の類 $1\otimes u^{1-k}$ の同変像が零になる。
+この消滅から容量の有限性が従うことは \cite[命題43]{FL} による。
+具体的には商複体における原始元は有限個の係数しか持たず、
+各係数も有限の段階に属する。従ってある有限の作用以下で、正の同変シンプレクティックホモロジーの類の接続像が上の定数軌道の類になる。
+$U^{k-1}$ の作用でその像は $[X,\partial X]\otimes[\mathrm{pt}]$ となり
+\cite[定義4.1、4.4]{GH} の条件を満たす。必要なら可縮ループ成分へ射影する。
+複素数上の原始元に実部を取るか、係数を有理数上分裂する線形写像
+$\CC\to\mathbb Q$ で $1$ を固定するものを各係数に施せば、
+通常の符号付き Floer 鎖の同じ境界方程式がそれぞれの体上で解ける。
+境界が退化する場合も、外側への非退化摂動は同じ完備化を持つので、
+摂動後の容量が有限となる。その下限を取ればよい \cite[補題4.3、定義4.4]{GH}。
+\end{proof}
+
+$A$ を良い切断 $\tau_{\leq 0}A$ に置き換え、鎖次数を反転する。
+$A\to R$ は零次ホモロジーで同型、一次で全射だから、
+Goodwillie \cite[定理 IV.2.1]{Good} により $\HP_*(A)\to\HP_*(R)$ は同型である。
+従って自然性により $R$ で $\HN_d\to\HP_d$ が零であれば十分である。
+
+\begin{proof}[定理\ref{th:main}の第1の場合の証明]
+$S=R/\rad R$ への射は冪零核を持つから
+$\HP_*(R)\to\HP_*(S)$ は同型である \cite[定理 II.5.1]{Good}。
+$S$ は分離代数なので $j>0$ で $\HH_j(S)=0$。
+よって同じ範囲で $\HN_j(S)=0$ である。
+実際、負巡回サイクルの定数項を Hochschild 境界として消し、
+次いで $u^r$ の係数を次数 $j+2r$ の Hochschild 境界として消せばよい。
+補正項の総和は $u$ 進に収束する。自然性と補題\ref{lem:unit}で結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:hh}
+定理\ref{th:main}の $M,A$ に対し、$R$ に関する二条件に代えて
+$\HH_j(R)=0$ $(j\geq d)$ と仮定しても同じ結論を得る。
+\end{corollary}
+\begin{proof}
+上の逐次消去で $\HN_d(R)=0$ を得る。従って Goodwillie の定理と
+補題\ref{lem:unit}が使える。
+\end{proof}
+
+\section{点における余接束の plumbing}\label{sec:point}
+
+\begin{theorem}\label{th:point}
+$d\geq3$ とする。有限連結箙の各頂点 $v$ に、基本群が有限な
+閉連結スピン $d$ 次元多様体 $Q_v$ を置く。各辺について点で
+$T^*Q_v$ 同士を plumbing して得られる Weinstein 多様体は、
+標準次数に関して higher dilation を持つ。従ってその Weinstein 領域の
+すべての Gutt--Hutchings 容量が有限である。
+\end{theorem}
+
+\begin{proof}
+Karabas--Lee \cite[定理6.3、注意6.4 (1)]{KL} の標準次数を用いる。
+点での貼り合わせなので二次コホモロジーは頂点多様体のそれらの直和である。
+各 $Q_v$ への制限を見れば $c_1=0$ であり、
+同論文の背景類も各 $w_2(TQ_v)$ が零なので零である。
+
+同定理の dg 圏の全ての射空間の直和を、対象の冪等元を持つ代数 $A$ として扱う。
+各頂点の代数は $C_{-*}(\Omega(Q_v\setminus\{\mathrm{pt}\}))$ の
+半自由模型であり、非正次数に取れる。実際、非正次数の代数に対し
+次数零の自由生成元から始め、順に関係を境界とし不足するコホモロジー類を
+生成するために負次数の生成元を添加すればよい。
+辺 $e:v\to w$ に対しては次数零の $x_e:v\to w$ と
+次数 $2-d$ の $y_e:w\to v$ が加わり、両者の微分は零である。
+各頂点の追加ループは次数 $1-d$ なので、その微分は零次の関係を与えない。
+従って $A$ は非正次数で、$R=H^0(A)$ は次のテンソル代数となる。
+\[
+ S=\bigoplus_v \CC[\pi_1(Q_v)],\qquad
+ V=\bigoplus_{e:v\to w} S e_w\otimes_{\CC} e_v S,\qquad R=T_S(V).
+\]
+ここで $e_v$ は頂点冪等元で、積は右から左の合成である。
+実際、次数零の語は頂点の次数零の語と $x_e$ のみからなる。
+次数 $-1$ の語の微分が与える関係は頂点内部の境界から来るものに尽きる。
+$d=3$ でも $dy_e=0$ だからである。頂点の零次代数の同定には
+$d\geq3$ で一点の除去が基本群を変えないことを用いた。
+
+$S$ は分離代数なので、次の列は $R$ の射影両側加群分解である。
+\[
+ 0\to R\otimes_S V\otimes_S R
+ \xrightarrow{\ \partial\ } R\otimes_S R
+ \xrightarrow{\ \mu\ }R\to0,\qquad
+ \partial(a\otimes x\otimes b)=ax\otimes b-a\otimes xb.
+\]
+$\mu$ は乗法である。長さ $m$ ごとに分けると、中央の項は
+$V^{\otimes_S m}$ の $m+1$ 個のコピーで、$\partial$ は隣り合う切れ目の差、
+$\mu$ は総和である。これで完全性が従う。射影性は $S$ の両側加群
+$V,S$ が射影的であり、これらを $R$ の両側加群に誘導していることによる。
+従って $\HH_j(R)=0$ $(j>1)$ であり、系\ref{cor:hh}が適用できる。
+\end{proof}
+
+\section{曲線上の行列環への比較}\label{sec:curve}
+
+\begin{proof}[定理\ref{th:main}の第2の場合の証明]
+冪零不変性と自然性により $R'$ で証明すればよい。
+$J\subset R'$ を $B$ の有限余次元両側イデアルとし、
+$C=R'/J,\ D=B/J$ と置く。$R'$ は $B\to D\leftarrow C$ の引き戻しである。
+複体の関手 $F$ として負巡回複体 $N$、周期巡回複体 $P$ を考える。
+切除定理 \cite[定理5.3]{CQ}\cite[系3.11]{LT} により
+\begin{equation}\label{eq:excision}
+ P(R')\xrightarrow{\ \sim\ } P(B)\hpull_{P(D)}P(C)
+\end{equation}
+は擬同型である。$\hpull$ はホモトピー引き戻しを表す。
+負巡回複体に対して切除や冪零不変性を仮定しないことが重要である。
+
+$C_0=C/\rad C,\ D_0=D/\rad D$ とする。準同型 $\rho:C\to D_0$ は
+一般には $C_0$ を経由しない。そこで $D_0$ の各行列因子の標準表現を
+$C$ に制限し、その組成列に沿った基底を選ぶ。$\rho$ の行列はブロック上三角である。
+$(i,j)$ ブロックに $t^{j-i}$ を掛けると、乗法と両立するので準同型
+$\theta:C\to D_0[t]$ が定まる。$t=1$ で $\rho$、$t=0$ で各組成因子の直和となり、
+後者は $C_0\to D_0$ を経由する。
+
+次の二段の引き戻しを取る。
+\[
+ T_F=F(D_0[t])\hpull_{F(D_0)} F(C_0),\qquad
+ V_F=F(B)\hpull_{F(D_0)} T_F .
+\]
+一つ目では $t=0$ での評価、二つ目の $T_F\to F(D_0)$ では
+$t=1$ での評価を用いる。$\theta$ と商写像は $F(C)\to T_F$ を与えるから、
+$F(R')\to V_F$ が $N\to P$ と両立して定まる。
+
+$P(D_0[t])\to P(D_0)$ の $t=0$ での評価は擬同型である。
+行列森田不変性によって $\CC[t]$ で確かめればよく、微分形式の複体への
+Hochschild--Kostant--Rosenberg 写像
+$a_0\otimes\cdots\otimes a_q\mapsto a_0\,da_1\cdots da_q/q!$
+は混合複体の擬同型を与える。実際、多項式環の対角の長さ1の自由分解から
+Hochschild ホモロジーは次数0と1の微分形式のみであり、
+Connes 作用素は外微分に移る。標数零だから多項式の微分は全射である。
+よって $T_P\to P(C_0)$ は擬同型である。
+合成 $P(C)\to T_P\to P(C_0)$ は冪零不変性により擬同型なので
+$P(C)\to T_P$ も擬同型となる。
+$P(D)\to P(D_0)$ も同様であり、\eqref{eq:excision} より $P(R')\to V_P$ は擬同型である。
+
+他方、$B,D_0[t],D_0,C_0$ の Hochschild ホモロジーは次数 $>1$ で消える。
+これは森田不変性と滑らかな曲線の対角が有効 Cartier 因子であることから従う。
+第1の場合と同じ逐次消去により負巡回ホモロジーも次数 $>1$ で消える。
+ホモトピー引き戻しの完全列を二度使うと $H_j(V_N)=0$ $(j>1)$ である。
+従って $N(R')\to V_N\to V_P$ は次数 $d$ のホモロジー上で零となる。
+$P(R')\to V_P$ の擬同型と補題\ref{lem:unit}から結論を得る。
+\end{proof}
+
+\section{線型の multi-bubble plumbing}\label{sec:bubbles}
+
+$S=\CC[z_1^{\pm1},z_2^{\pm1}]$ とし、$f_0,\ldots,f_n$ はトーラス上の
+原始指標と非零定数の差に単元を掛けた元とする。各 $D_i=V(f_i)$ は
+$\mathbb G_m$ と同型で、相異なる曲線は有限個の点でしか交わらない。
+曲線の重複を許す。ここで $n\geq1$ は鎖の長さであり、$d=3$ である。
+
+\begin{assumption}[幾何からの入力]\label{ass:xl}
+線型 plumbing $M=W_f$ の通常の巻き付き深谷圏が、次の整数次数付き dg 商と森田同値であるとする。
+頂点 $0,\ldots,n$ の巡回箙の各辺 $i$ に $a_i:i\to i+1$ と逆向きの $b_i$ を置き、
+頂点添字は $n+1$ を法とする。$S$ 上の次数零の箙代数 $\Lambda$ の関係を
+\[
+ b_i a_i=f_i e_i,\qquad a_i b_i=f_i e_{i+1}
+\]
+とする。用いる dg 商は対象 $0$ を可縮にする Drinfeld 商である。
+\end{assumption}
+
+これは Xie--Li \cite[命題36,38、式 (3.31)、(4.31)]{XL} の模型を
+生成元で書いたものである。式 (3.31) の二つ目の添字は共通の $f_i(z_1,z_2)$ と読み、
+同論文の式 (4.18)--(4.19) による同定に従う。
+命題36の直前では生成元が次数零に集中し、命題38の同型は頂点零を保つ。
+従って式 (4.31) が同じ整数次数と背景類で成り立つ範囲で、この商が使える。
+以下の応用はこの幾何的入力に依存する。正則曲線の計算や次数付き局所化の証明はここでは再検証していない。
+特定の指標での完備化や、多項式環上の模型への置き換えは使わない。
+
+\begin{theorem}\label{th:multi}
+仮定\ref{ass:xl}の下で $W_f$ は higher dilation を持つ。
+従って対応する Weinstein 領域のすべての Gutt--Hutchings 容量が有限である。
+\end{theorem}
+
+\begin{proof}
+Drinfeld 商は次数 $-1$ の射 $h:0\to0$ を $dh=e_0$ として添加する。
+したがって非正次数であり、零次代数は
+$R=\Lambda/\Lambda e_0\Lambda$ である。これは頂点 $1,\ldots,n$ の両向きの鎖で、
+端では $f_0e_1=f_ne_n=0$ となる。折り返しを含む道は短縮できるので、
+$R$ は単調な道で生成される有限 $S$ 加群である。
+
+点 $p$ におけるファイバーで $f_i(p)\ne0$ の辺は両端の頂点を同型にする。
+従って $f_i(p)=0$ となる添字が二つ未満なら全頂点が消える。
+曲線の重複がないとき、台は有限であるから定理\ref{th:main}の第1の場合で十分である。
+
+一般には、相異なる曲線 $D$ ごとに $D_i=D$ となる添字を昇順に並べ、
+そのリストの連続する二項 $a<b$ ごとに
+\[
+ R\longrightarrow \Mat_{b-a}(\mathcal O(D))
+\]
+を作る。頂点 $a+1,\ldots,b$ のみに階数1の自由加群を置く。
+区間内部では $a_i$ を恒等、$b_i$ を $f_i|_D$ 倍とし、他の矢は零とする。
+両端で $f_a|_D=f_b|_D=0$ だから関係を満たす。
+各 $D$ の一般点では、これらの表現の直積はファイバーの半単純商を与える。
+実際、零となる辺を横断する矢の生成するイデアルは冪零である。
+そのような辺を二度横断すれば間の折り返しを短縮して零になり、
+横断回数が辺数を超える道は消える。このイデアルを除くと各区間では
+すべての辺が可逆であり、単調な道が行列単位をスカラー倍を除いて与える。
+頂点 $0$ に通じる二つの端の区間は既に消えている。
+同じ議論は閉点 $p$ で、$f_i(p)=0$ となる添字を使って成り立つ。
+
+相異なる曲線の交点は有限個である。その各点 $p$ についてさらに
+$R\to (R\otimes_S\kappa(p))^{\ssq}$ を加える。ここで $(-)^{\ssq}$ は
+Jacobson 根基による商を表す。得られるすべての表現の直積を
+$\psi:R\to B$ とする。$\ker\psi=K$ は各閉点のファイバーの根基に写り、
+各曲線の一般点のファイバーでも同じことが成り立つ。
+
+$K$ が実際に冪零であることを示す。台の各一次元成分の一般点 $\eta$ で
+$R_\eta$ は局所環 $S_\eta$ 上有限長である。ファイバーでの冪零性から
+ある $m$ に対し $K_\eta^m\subset\mathfrak m_\eta R_\eta$ であり、
+さらに冪を取ると零になる。従って十分大きい $q$ で $K^q$ の台は有限である。
+その台の各点 $p$ で $K_p^{m'}\subset\mathfrak m_p R_p$ となる $m'$ を取る。
+有限長加群 $(K^q)_p$ にこれを繰り返し掛ければ零になる。有限個の点について
+一様な冪が取れるので $K$ は冪零である。
+
+最後に $B/\psi(R)$ は有限 $S$ 加群で各曲線の一般点では零である。
+従って有限次元であり、その $S$ での零化イデアル $I$ に対し
+$IB\subset\psi(R)$ は $B$ の有限余次元両側イデアルとなる。
+定理\ref{th:main}の第2の場合が適用できる。
+\end{proof}
+
+この結論は通常の BV 作用素で $\Delta b=1$ を解くことも、
+各容量の数値も与えない。後者には作用の上限を制御した鎖模型が必要になる。
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{CDRGG}
+\bibitem[CDRGG]{CDRGG}
+B.~Chantraine, G.~Dimitroglou Rizell, P.~Ghiggini and R.~Golovko,
+Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors,
+\emph{Ann. Sci. Éc. Norm. Supér.} (4) \textbf{57} (2024), 1--85.
+番号は \pre{1712.09126} による。
+\bibitem[CQ]{CQ}
+J.~Cuntz and D.~Quillen, Excision in bivariant periodic cyclic cohomology,
+\emph{Invent. Math.} \textbf{127} (1997), 67--98.
+\bibitem[FL]{FL}
+S.~Faisal and Y.~Li, Lagrangian capacity and chain level string topology,
+\pre{2606.20051}, \S8.
+\bibitem[FP]{FP}
+U.~Frauenfelder and A.~Pajitnov, Finiteness of $\pi_1$-sensitive Hofer--Zehnder capacity and equivariant loop space homology,
+\pre{1603.05793}.
+\bibitem[Gan]{Gan}
+S.~Ganatra, Cyclic homology, $S^1$-equivariant Floer cohomology and Calabi--Yau structures,
+\emph{Geom. Topol.} \textbf{27} (2023), 3461--3584. 番号は \pre{1912.13510v2} による。
+\bibitem[GH]{GH}
+J.~Gutt and M.~Hutchings, Symplectic capacities from positive $S^1$-equivariant symplectic homology,
+\pre{1707.06514}.
+\bibitem[Goo]{Good}
+T.~G.~Goodwillie, Cyclic homology, derivations, and the free loopspace,
+\emph{Topology} \textbf{24} (1985), 187--215.
+\href{https://doi.org/10.1016/0040-9383(85)90055-2}{doi:10.1016/0040-9383(85)90055-2}.
+\bibitem[Kel]{Keller}
+B.~Keller, On differential graded categories, \pre{math/0601185}.
+\bibitem[KL]{KL}
+D.~Karabas and S.~Lee, The wrapped Fukaya category of plumbings, \pre{2405.10783v3}.
+\bibitem[Li]{Li}
+Y.~Li, Exact Calabi--Yau categories and odd-dimensional Lagrangian spheres,
+\emph{Quantum Topol.} \textbf{15} (2024), 123--227.
+\href{https://doi.org/10.4171/QT/199}{doi:10.4171/QT/199}.
+\bibitem[LT]{LT}
+M.~Land and G.~Tamme, On the $K$-theory of pullbacks, \pre{1808.05559}.
+\bibitem[XL]{XL}
+B.~Xie and Y.~Li, Plumbings of lens spaces and crepant resolutions of compound $A_n$ singularities,
+\pre{2511.22837v2}.
+\end{thebibliography}
+\endgroup
+\end{document}
