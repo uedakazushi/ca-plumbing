@@ -1,4 +1,4 @@
-% 2026-12-18 / v0.1
+% 2026-12-18 / v0.2
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -35,10 +35,10 @@
 \DeclareMathOperator{\lk}{lk}
 \DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\Tor}{Tor}
-\title{交円の絡み数と三次元フロップの複比\\
-\large 通常多重点の実現と Milnor 不変量による形式性判定}
+\title{交円に沿う plumbing の深谷圏\\
+\large 三次元フロップの複比、Milnor 不変量と部分リンクの手術}
 \author{}
-\date{2026年12月18日\quad v0.1}
+\date{2026年12月18日\quad v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -54,7 +54,11 @@ $uv=f$ の順序付き小解消の例外曲線上の標準対象をとる。
 さらに三つの球面の鎖で貼合せ係数と絡み数がすべて零のとき、七項積から
 交円の Sato--Levine 不変量を計算する。星型の場合にはより一般に、
 長さ $r+1$ の最初の非零 Milnor 不変量を $2r+1$ 項積から復元する。
-星型の核の圏は、貼合せ係数と全 Milnor 不変量が消えるとき、かつそのときに限り形式的である。
+有限木の核の圏は、貼合せ係数と各頂点の全 Milnor 不変量が消えるとき、かつそのときに限り形式的である。
+さらに星型の核の圏から、部分リンクの手術群の完備群環と、残る各成分に対応する加群を復元する。
+三成分リンクの全ての真部分リンクと最初の非零積を固定し、
+葉の置換を許しても互いに準同値でない圏の無限族を構成する。
+二成分の場合には、無限巡回被覆の同変絡み数を係数と変数の規格化を除き復元する。
 \end{abstract}
 
 \section{問題と結論}\label{sec:intro}
@@ -149,7 +153,36 @@ Turaev \cite{Tu} と Porter \cite{Po} の古典的な結果がある。
 既知のリンクの存在結果 \cite{CM} を合わせると、同じ次数付き代数を持つ
 三つの球面の鎖が、次数一の矢上の最初の非零積の項数だけで
 無限に区別できる（系\ref{cor:arity}）。さらに積分ペアリングに関する直交性を用いて
-星型の形式性を完全に判定する（定理\ref{thm:formal}）。
+星型、さらに一般の有限木で形式性を判定する（定理\ref{thm:formal}、\ref{thm:tree}）。
+
+\subsection{最初の非零積より先の情報}
+低次の Milnor 不変量が零でないとき、さらに長い経線の係数には不定性がある。
+そこで、選んだ葉に対する一次射の和を使って一つの拡大を作る。
+その自己射と、選んだ葉および選ばなかった葉からの射を同時に計算すると、
+手術群のユニポテント表現と、特定のループの固定部分を取る関手が現れる。
+これが定理\ref{thm:peripheral}の復元結果である。
+手術群の完備群環を増大イデアルの $N$ 乗で割ったものと各標識は
+$2N-1$ 項までの積で決まる。
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+中心の成分数 & 固定する情報 & 区別に使う情報 & 参照 \\
+\midrule
+四 & 真部分リンク、五項積 & 零手術の群環の三次部分 & 定理\ref{thm:brunnian}\\
+三 & 真部分リンク、九項積 & 残した一成分の加群 & 定理\ref{thm:depth}\\
+二 & 絡み数、七項積 & 同変自己絡み数 & 定理\ref{thm:eta}\\
+\bottomrule
+\end{tabular}
+\end{center}
+最初の二例では、いずれも一つ以上の葉を除いた各部分配置を対応させられる。
+第三の例の復元定理では任意の結び目の無限巡回被覆を用いる。
+Kojima--Yamasaki \cite{KY} の関数は古典的な不変量であり、
+その幅を調べるだけでは高次積の基底変換への依存性は解消されない。
+ここでは矢の往復の前後を別変数にして、最小模型の同型が許す変換を制限する。
+系\ref{cor:eta-family}の無限族は十九項積までで区別できる（命題\ref{prop:eta19}）。
+これらの比較では対象を固定し、定理\ref{thm:depth}ではさらに置換を許す。
+対象の錐や直和因子を加えた後の任意の導来同値については主張しない。
 
 \section{交円のコチェインと三項積}\label{sec:top}
 \subsection{符号と貼合せ}
@@ -177,7 +210,9 @@ $\epsilon_v=1$（黒）、$-1$（白）とおく。
 境界を持つ相対円板の面積は零である。複素体積形式は各余接束上の標準自明化を
 用いて選べる。実際、共通管の芯で法平面を虚方向へ回す遷移の複素行列式は定数で、
 実の向きを保つフレームの変換は位相の巻き数を作らない。従って各重なりで
-自明化はホモトピックであり、三重の重なりはない。球面の grading は独立にシフトできる。
+自明化はホモトピックであり、三重の重なりはない。交叉の成分ごとの次数差は \cite[付録A.1--A.3]{Ab} のシフトとして扱う。
+木では一つの根から順に球面の grading をシフトし、各辺でまず
+絶対コチェインの単位が次数零となるようにできる。その後で白の側を一斉にシフトする。
 
 向きに関しては \cite[\S 3]{Ono} の $\det\partial_\lambda\otimes O_{\rm Spin}$ の記述を使う。
 芯の接ベクトルと共通の法フレームで局所的なラグランジアン対は一定となり、
@@ -686,13 +721,21 @@ $P_2(-t,1)+tQ_2(-t,1)$ が $t=0,1,2,3$ で消えることを要求する。
 \input{sections/zero}
 \input{sections/milnor}
 \input{sections/formality}
+\input{sections/tree}
+\input{sections/surgery}
+\input{sections/brunnian}
+\input{sections/depth}
+\input{sections/eta}
 
 \section{残された問題}
 本稿の二つの計算の分岐点は、外部の一次コホモロジーの積である。
 二成分の絡み数が非零のときはトーラスへの置換で鎖の積が決まる。
 一方、絡み数と貼合せ係数が消えると、交円を囲む経線の高次の情報が現れる。
 後者の場合、最初の非零項より後の経線の展開には基点やメリディアンの選択が入る。
-これを $\Ainf$ 座標変換の自由度と比較できるかが次の問題である。
+本稿では部分リンクの手術と無限巡回被覆を用いて、初項だけでは
+見えない量を復元した。残る問題は、各手術の完備群環と付随する加群の列を
+合わせれば、どこまで元のリンク外部の周辺系を復元できるかである。
+特に通常の完備代数から Hopf 構造を回収できるという仮定は置けない。
 
 また、通常多重点の実現定理から wrapped 圏を復元するには、
 核の列による Koszul 双対がどの完備化を計算しているか、そして完備化の外に
@@ -708,6 +751,9 @@ $P_2(-t,1)+tQ_2(-t,1)$ が $t=0,1,2,3$ で消えることを要求する。
 A topological model for the Fukaya categories of plumbings, \pre{0904.1474v3}.
 \bibitem[AL]{AL} J.~Asplund and Y.~Li,
 Persistence of unknottedness of clean Lagrangian intersections, \pre{2501.09110v2}.
+\bibitem[Cal]{Cal} J.~S.~Calcut III,
+\href{https://www2.oberlin.edu/faculty/jcalcut/thesis.pdf}{Torelli actions and smooth structures on 4-manifolds},
+Ph.D. thesis, University of Maryland, College Park, 2004.
 \bibitem[CKV]{CKV} F.~Cachazo, S.~Katz and C.~Vafa,
 Geometric transitions and $N=1$ quiver theories, \pre{hep-th/0108120}.
 \bibitem[CM]{CM} T.~Cochran and P.~Melvin,
@@ -723,6 +769,9 @@ Generalized conifolds and 4d $N=1$ SCFT, \pre{hep-th/9811230}.
 The Donovan--Wemyss conjecture via the derived Auslander--Iyama correspondence,
 \pre{2301.11593v3}.
 \bibitem[Kel]{Keller} B.~Keller, $A_\infty$ algebras, modules and functor categories, \pre{math/0510508}.
+\bibitem[KY]{KY} S.~Kojima and M.~Yamasaki,
+\href{https://doi.org/10.1007/BF01390230}{Some new invariants of links},
+\emph{Invent. Math.} \textbf{54} (1979), 213--228.
 \bibitem[MM]{MM} B.~Mellor and P.~Melvin,
 A geometric interpretation of Milnor's triple linking numbers, \pre{math/0110001}.
 \bibitem[MY]{MY} J.-B.~Meilhan and A.~Yasuhara,
